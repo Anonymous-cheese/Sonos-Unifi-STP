@@ -42,35 +42,9 @@ Networks that incorporate Sonos devices that form a wireless mesh over wired con
 
 ### Illustrative Layer 2 topology
 
-```mermaid
-flowchart TB
-    subgraph U["Uncontrolled redundant paths"]
-        direction TB
-        R1["Managed switch / root bridge"] ---|Ethernet| A1["Sonos A"]
-        R1 ---|Ethernet| B1["Sonos B"]
-        A1 ---|SonosNet forwarding| B1
-    end
+![Illustrative Sonos Layer 2 topologies: uncontrolled loop, STP-blocked path, and a worked example of mixed path costs](sonos-stp-topologies.svg)
 
-    subgraph S["Loop-free forwarding topology"]
-        direction TB
-        R2["Managed switch / root bridge"] ---|Ethernet forwarding| A2["Sonos A"]
-        R2 ---|Ethernet forwarding| B2["Sonos B"]
-        A2 -.- X["Example: non-forwarding path"]
-        X -.- B2
-    end
-
-    classDef endpoint fill:#e8eff7,stroke:#64748b,color:#18283b
-    classDef root fill:#223d59,stroke:#223d59,color:#ffffff
-    classDef blocked fill:#fbeeea,stroke:#b44c3c,color:#7b3025
-    class A1,B1,A2,B2 endpoint
-    class R1,R2 root
-    class X blocked
-    linkStyle 0,1,2 stroke:#b44c3c,stroke-width:2px
-    linkStyle 3,4 stroke:#257a6a,stroke-width:2px
-    linkStyle 5,6 stroke:#64748b,stroke-width:2px,stroke-dasharray:5 4
-```
-
-*Figure 1.* When both of the Ethernet connections and the SonosNet link forward L2 traffic, it creates a potential loop condition. In the second example, one of the backup paths does not forward traffic (it’s in blocking state) to prevent a potential loop. What’s blocking in the second example depends on the outcomes of Spanning-Tree elections (based on Bridge ID), path costs, etc.
+*Figure 1.* When both of the Ethernet connections and the SonosNet link forward L2 traffic, it creates a potential loop condition. In the second example, one of the backup paths does not forward traffic (it’s in blocking state) to prevent a potential loop. What’s blocking in the second example depends on the outcomes of Spanning-Tree elections (based on Bridge ID), path costs, etc. The third example shows how mixed path-cost methods can make the SonosNet path appear less costly to STP than the wired path. The wireless cost of 50 is illustrative, not a measured Sonos value. [3][11]
 
 ## Challenges with UniFi (Ubiquiti) Networks
 

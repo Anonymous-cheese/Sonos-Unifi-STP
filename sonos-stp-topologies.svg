@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="862" viewBox="0 0 1000 862" role="img" aria-labelledby="title desc">
+  <title id="title">Sonos and managed-switch spanning tree topology</title>
+  <desc id="desc">Two Sonos devices connected to a managed root switch demonstrate an uncontrolled Layer 2 loop and an example loop-free topology with a blocked SonosNet port. A third illustrative topology shows how inconsistent path costs can cause Sonos B to choose SonosNet instead of Ethernet to reach the root.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #213247; }
+      .panel { fill: #ffffff; stroke: #c5d0dc; stroke-width: 1.5; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .device { fill: #e9eff5; stroke: #7890a6; stroke-width: 1.5; }
+      .switch { fill: #233e59; stroke: #193149; stroke-width: 1.5; }
+      .name { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 16px; }
+      .white { fill: #ffffff; }
+      .muted { fill: #526477; }
+      .red { fill: #a22f32; }
+      .green { fill: #12725d; }
+      .wired { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+      .wireless { fill: none; stroke-width: 3.5; stroke-dasharray: 8 5; stroke-linecap: round; }
+      .bad { stroke: #b33b40; }
+      .good { stroke: #17836d; }
+      .inactive { stroke: #8796a5; }
+      .note { font-size: 17px; fill: #344b60; }
+      .cost { font-size: 24px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1000" height="862" rx="14" fill="#f2f5f8"/>
+  <!-- Identical physical topologies, with the different port states highlighted. -->
+  <g transform="translate(20 20)">
+    <rect class="panel" width="470" height="316" rx="10"/>
+    <text class="heading" x="19" y="35">1. Uncontrolled Layer 2 loop</text>
+    <rect class="switch" x="144" y="66" width="182" height="56" rx="7"/>
+    <text class="name white" text-anchor="middle" x="235" y="89">Managed switch</text>
+    <text class="detail white" text-anchor="middle" x="235" y="109">Root bridge</text>
+    <path class="wired bad" d="M174 122 L92 201 M296 122 L378 201"/>
+    <text class="detail" text-anchor="middle" x="76" y="159">Ethernet</text>
+    <text class="detail" text-anchor="middle" x="394" y="159">Ethernet</text>
+    <text class="detail red" text-anchor="middle" x="235" y="171" font-weight="700">All links forward</text>
+    <rect class="device" x="28" y="201" width="128" height="55" rx="6"/>
+    <rect class="device" x="314" y="201" width="128" height="55" rx="6"/>
+    <text class="name" text-anchor="middle" x="92" y="235">Sonos A</text>
+    <text class="name" text-anchor="middle" x="378" y="235">Sonos B</text>
+    <path class="wireless bad" d="M156 228.5 H314"/>
+    <text class="detail" text-anchor="middle" x="235" y="216">SonosNet</text>
+    <text class="detail red" text-anchor="middle" x="235" y="250">Forwarding</text>
+    <text class="note" x="235" y="289" text-anchor="middle">Redundant forwarding creates a loop.</text>
+  </g>
+  <g transform="translate(510 20)">
+    <rect class="panel" width="470" height="316" rx="10"/>
+    <text class="heading" x="19" y="35">2. Loop-free STP topology</text>
+    <rect class="switch" x="144" y="66" width="182" height="56" rx="7"/>
+    <text class="name white" text-anchor="middle" x="235" y="89">Managed switch</text>
+    <text class="detail white" text-anchor="middle" x="235" y="109">Root bridge</text>
+    <path class="wired good" d="M174 122 L92 201 M296 122 L378 201"/>
+    <text class="detail" text-anchor="middle" x="76" y="159">Ethernet</text>
+    <text class="detail" text-anchor="middle" x="394" y="159">Ethernet</text>
+    <text class="detail green" text-anchor="middle" x="235" y="171" font-weight="700">Wired paths forward</text>
+    <rect class="device" x="28" y="201" width="128" height="55" rx="6"/>
+    <rect class="device" x="314" y="201" width="128" height="55" rx="6"/>
+    <text class="name" text-anchor="middle" x="92" y="235">Sonos A</text>
+    <text class="name" text-anchor="middle" x="378" y="235">Sonos B</text>
+    <path class="wireless inactive" d="M156 228.5 H314"/>
+    <text class="detail" text-anchor="middle" x="235" y="216">SonosNet</text>
+    <circle cx="301" cy="228.5" r="9.5" fill="#ffffff" stroke="#b33b40" stroke-width="2"/>
+    <path d="M297 224.5 L305 232.5 M305 224.5 L297 232.5" stroke="#b33b40" stroke-width="2.2" stroke-linecap="round"/>
+    <text class="detail red" text-anchor="middle" x="235" y="250">B-side blocked</text>
+    <text class="note" x="235" y="289" text-anchor="middle">One redundant port blocks (example).</text>
+  </g>
+  <!-- Worked example: costs are added at receiving interfaces, not across the wire. -->
+  <g transform="translate(20 352)">
+    <rect class="panel" width="960" height="490" rx="10"/>
+    <text class="heading" x="19" y="35">3. Mixed path costs can favor SonosNet over Ethernet</text>
+
+    <!-- Backbone / wired links are drawn behind the devices. -->
+    <path class="wired good" d="M233 120 V147 H102 V291"/>
+    <path class="wired good" d="M337 120 V147 H455 V174"/>
+    <path class="wired inactive" d="M455 232 V291"/>
+    <path class="wireless good" d="M178 322 H378"/>
+
+    <rect class="switch" x="194" y="62" width="182" height="58" rx="7"/>
+    <text class="name white" text-anchor="middle" x="285" y="85">Root switch</text>
+    <text class="detail white" text-anchor="middle" x="285" y="106">Root cost 0</text>
+
+    <text class="detail" x="120" y="202">100 Mbps Ethernet</text>
+    <text class="detail muted" x="120" y="223">Legacy cost 10 at A</text>
+    <text class="detail" x="455" y="103" text-anchor="middle">1 Gbps Ethernet</text>
+    <text class="detail muted" x="455" y="124" text-anchor="middle">Long cost 20,000</text>
+    <rect class="switch" x="378" y="174" width="154" height="58" rx="7"/>
+    <text class="name white" text-anchor="middle" x="455" y="197">Access switch</text>
+    <text class="detail white" text-anchor="middle" x="455" y="218">Root cost 20,000</text>
+
+    <circle cx="455" cy="244" r="10.5" fill="#ffffff" stroke="#b33b40" stroke-width="2"/>
+    <path d="M451 240 L459 248 M459 240 L451 248" stroke="#b33b40" stroke-width="2.2" stroke-linecap="round"/>
+    <text class="detail red" x="439" y="249" text-anchor="end" font-weight="700">Switch port blocked</text>
+    <text class="detail" x="439" y="268" text-anchor="end">100 Mbps Ethernet</text>
+    <text class="detail muted" x="439" y="286" text-anchor="end">Cost 10 at B; 200,000 at switch</text>
+
+    <rect class="device" x="26" y="291" width="152" height="62" rx="6"/>
+    <text class="name" x="102" y="316" text-anchor="middle">Sonos A</text>
+    <text class="detail" x="102" y="338" text-anchor="middle">Root cost 10</text>
+    <rect class="device" x="378" y="291" width="154" height="62" rx="6"/>
+    <text class="name" x="455" y="316" text-anchor="middle">Sonos B</text>
+    <text class="detail" x="455" y="338" text-anchor="middle">Root cost 60</text>
+    <text class="detail" x="278" y="311" text-anchor="middle">SonosNet</text>
+    <text class="detail green" x="278" y="345" text-anchor="middle" font-weight="700">Cost 50 at B*</text>
+
+    <!-- Explicit calculations and port-state consequences. -->
+    <rect x="567" y="62" width="372" height="367" rx="8" fill="#f0f5f8" stroke="#c5d0dc" stroke-width="1.2"/>
+    <text class="name" x="587" y="91">Sonos B: candidate root costs</text>
+    <text class="detail" x="587" y="124">Via the access switch (wired)</text>
+    <text class="cost" x="587" y="151">20,000 + 10 = 20,010</text>
+    <line x1="587" y1="166" x2="919" y2="166" stroke="#c5d0dc"/>
+    <text class="detail" x="587" y="192">Via Sonos A (SonosNet)</text>
+    <text class="cost green" x="587" y="220">10 + 50 = 60</text>
+    <text class="name green" x="587" y="248">Sonos B selects SonosNet.</text>
+    <text class="detail" x="587" y="279">The access switch retains its own</text>
+    <text class="detail" x="587" y="300">uplink: 20,000 vs. 200,060 via B.</text>
+    <text class="detail" x="587" y="321">Its port facing B blocks.</text>
+    <line x1="587" y1="337" x2="919" y2="337" stroke="#c5d0dc"/>
+    <text class="detail" x="587" y="364">With a short uplink cost of 4,</text>
+    <text class="detail" x="587" y="385">B’s wired candidate becomes</text>
+    <text class="name" x="587" y="407">4 + 10 = 14.</text>
+
+    <path class="wired good" d="M28 383 H70"/>
+    <text class="detail" x="81" y="389">Forwarding Ethernet</text>
+    <path class="wireless good" d="M286 383 H328"/>
+    <text class="detail" x="339" y="389">Forwarding SonosNet</text>
+    <path class="wired inactive" d="M28 413 H70"/>
+    <circle cx="56" cy="413" r="8" fill="#fff" stroke="#b33b40" stroke-width="2"/>
+    <path d="M53 410 L59 416 M59 410 L53 416" stroke="#b33b40" stroke-width="2"/>
+    <text class="detail" x="81" y="419">Blocked port (non-forwarding)</text>
+    <text class="detail muted" x="26" y="453">* Illustrative wireless cost, not a measured Sonos value. Costs are for receiving interfaces.</text>
+    <text class="detail muted" x="26" y="473">The same root bridge and Layer 2 domain are assumed throughout.</text>
+  </g>
+</svg>
